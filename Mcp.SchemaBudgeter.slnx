@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Mcp.SchemaBudgeter/Mcp.SchemaBudgeter.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Mcp.SchemaBudgeter.Tests/Mcp.SchemaBudgeter.Tests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Mcp.SchemaBudgeter.Sample/Mcp.SchemaBudgeter.Sample.csproj" />
+  </Folder>
+</Solution>

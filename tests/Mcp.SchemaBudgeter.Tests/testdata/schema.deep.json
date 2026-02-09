@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "description": "Root level description",
+  "properties": {
+    "level1": {
+      "type": "object",
+      "description": "Level 1 description",
+      "properties": {
+        "level2": {
+          "type": "object",
+          "description": "Level 2 description",
+          "properties": {
+            "level3": {
+              "type": "object",
+              "description": "Level 3 description",
+              "properties": {
+                "level4": {
+                  "type": "object",
+                  "description": "Level 4 description",
+                  "properties": {
+                    "level5": {
+                      "type": "object",
+                      "description": "Level 5 description",
+                      "properties": {
+                        "deepValue": {
+                          "type": "string",
+                          "description": "A very deep value"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

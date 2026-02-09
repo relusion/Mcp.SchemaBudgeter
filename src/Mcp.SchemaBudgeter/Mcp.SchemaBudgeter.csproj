@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsNotAsErrors>CS1591</WarningsNotAsErrors>
+
+    <!-- Package metadata -->
+    <PackageId>Mcp.SchemaBudgeter</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Mcp.SchemaBudgeter Contributors</Authors>
+    <Description>A library that deterministically shrinks JSON Schemas to fit a configurable budget without breaking schema shape.</Description>
+    <PackageTags>json;json-schema;mcp;model-context-protocol;budgeting</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" Condition="Exists('../../README.md')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mcp.SchemaBudgeter.Tests" />
+  </ItemGroup>
+
+</Project>

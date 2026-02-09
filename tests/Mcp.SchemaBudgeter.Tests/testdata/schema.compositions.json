@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "properties": {
+    "simpleAnyOf": {
+      "anyOf": [
+        {"type": "string"}
+      ]
+    },
+    "multipleAnyOf": {
+      "anyOf": [
+        {"type": "string"},
+        {"type": "number"}
+      ]
+    },
+    "simpleOneOf": {
+      "oneOf": [
+        {"type": "boolean"}
+      ]
+    },
+    "simpleAllOf": {
+      "allOf": [
+        {"type": "object", "properties": {"name": {"type": "string"}}}
+      ]
+    },
+    "nestedComposition": {
+      "anyOf": [
+        {
+          "oneOf": [
+            {"type": "string"}
+          ]
+        }
+      ]
+    },
+    "compositionWithAnnotations": {
+      "description": "A field with composition",
+      "anyOf": [
+        {"type": "integer"}
+      ]
+    }
+  }
+}

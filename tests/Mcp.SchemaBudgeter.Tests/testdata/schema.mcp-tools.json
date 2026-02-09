@@ -1,0 +1,79 @@
+[
+  {
+    "name": "get_user",
+    "description": "Retrieves user information by ID",
+    "inputSchema": {
+      "type": "object",
+      "title": "Get User Input",
+      "description": "Parameters for retrieving a user. Provide either id or username.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The unique identifier of the user."
+        },
+        "username": {
+          "type": "string",
+          "description": "The username to look up."
+        }
+      },
+      "oneOf": [
+        {"required": ["id"]},
+        {"required": ["username"]}
+      ]
+    }
+  },
+  {
+    "name": "create_user",
+    "description": "Creates a new user account",
+    "input_schema": {
+      "type": "object",
+      "title": "Create User Input",
+      "description": "Data required to create a new user account.",
+      "properties": {
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 50,
+          "description": "Desired username for the new account."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address for the new account."
+        },
+        "password": {
+          "type": "string",
+          "minLength": 8,
+          "description": "Password for the new account. Must be at least 8 characters."
+        }
+      },
+      "required": ["username", "email", "password"]
+    }
+  },
+  {
+    "name": "update_settings",
+    "description": "Updates user settings",
+    "inputSchema": {
+      "type": "object",
+      "title": "Update Settings Input",
+      "description": "Settings to update for the current user.",
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "system"],
+          "description": "UI theme preference."
+        },
+        "notifications": {
+          "type": "object",
+          "description": "Notification preferences.",
+          "properties": {
+            "email": {"type": "boolean"},
+            "push": {"type": "boolean"},
+            "sms": {"type": "boolean"}
+          }
+        }
+      }
+    }
+  }
+]

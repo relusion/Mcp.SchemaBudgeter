@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/user-profile",
+  "title": "User Profile Schema",
+  "description": "A comprehensive schema for user profile data. This schema defines the structure for storing user information including personal details, contact information, and preferences.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the user. This is a UUID v4 format string.",
+      "examples": ["123e4567-e89b-12d3-a456-426614174000"]
+    },
+    "username": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 50,
+      "pattern": "^[a-zA-Z0-9_]+$",
+      "title": "Username",
+      "description": "The user's chosen username. Must be alphanumeric with underscores only.",
+      "$comment": "This is indexed for fast lookups"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Primary email address for the user."
+    },
+    "profile": {
+      "type": "object",
+      "title": "Profile Details",
+      "description": "Detailed profile information for the user.",
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "title": "First Name",
+          "description": "User's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "title": "Last Name",
+          "description": "User's last name."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "A brief biography or description written by the user."
+        },
+        "avatar": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to the user's avatar image."
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "format": "date",
+          "description": "User's date of birth in ISO 8601 format."
+        }
+      },
+      "required": ["firstName", "lastName"]
+    },
+    "settings": {
+      "type": "object",
+      "title": "User Settings",
+      "description": "Configurable settings for the user account.",
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "system"],
+          "default": "system",
+          "description": "UI theme preference."
+        },
+        "notifications": {
+          "type": "object",
+          "description": "Notification preferences.",
+          "properties": {
+            "email": {
+              "type": "boolean",
+              "default": true,
+              "description": "Enable email notifications."
+            },
+            "push": {
+              "type": "boolean",
+              "default": true,
+              "description": "Enable push notifications."
+            },
+            "sms": {
+              "type": "boolean",
+              "default": false,
+              "description": "Enable SMS notifications."
+            }
+          }
+        },
+        "privacy": {
+          "type": "object",
+          "description": "Privacy settings for the user profile.",
+          "properties": {
+            "profileVisibility": {
+              "type": "string",
+              "enum": ["public", "private", "friends"],
+              "default": "public",
+              "description": "Who can view this profile."
+            },
+            "showEmail": {
+              "type": "boolean",
+              "default": false,
+              "description": "Whether to display email publicly."
+            }
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "User-defined tags for categorization.",
+      "examples": [["developer", "javascript", "open-source"]]
+    },
+    "metadata": {
+      "type": "object",
+      "title": "Metadata",
+      "description": "System-generated metadata. Read-only fields.",
+      "properties": {
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the user was created.",
+          "readOnly": true
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the user was last updated.",
+          "readOnly": true
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Version number for optimistic locking.",
+          "readOnly": true
+        }
+      },
+      "readOnly": true
+    }
+  },
+  "required": ["id", "username", "email"],
+  "additionalProperties": false,
+  "x-api-version": "2.0",
+  "x-deprecated-fields": ["legacyId"]
+}
